@@ -6,18 +6,19 @@ import { MapPin, Bed, Bath, Square, ExternalLink } from 'lucide-react'
 import { notFound } from 'next/navigation'
 
 interface PropertyDetailPageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 export default async function PropertyDetailPage({ params }: PropertyDetailPageProps) {
+  const { id } = await params
   const supabase = createSupabaseServerClient()
   
   const { data: property } = await supabase
     .from('properties')
     .select('*')
-    .eq('id', params.id)
+    .eq('id', id)
     .single()
 
   if (!property) {
