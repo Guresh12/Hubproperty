@@ -15,7 +15,11 @@ const nextConfig = {
       },
     ],
     domains: ['localhost'],
+    // Disable image optimization for Cloudflare Pages if needed
+    unoptimized: process.env.CF_PAGES === '1',
   },
+  // Enable static export for Cloudflare Pages if using static generation
+  // output: process.env.CF_PAGES === '1' ? 'export' : undefined,
 }
 
 module.exports = nextConfig

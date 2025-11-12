@@ -111,7 +111,18 @@ Company information (name, contact, address) is displayed on receipts and can be
 
 ## Deployment
 
-### Vercel (Recommended)
+### Cloudflare Pages (Recommended)
+1. Push your code to GitHub/GitLab/Bitbucket
+2. Go to [Cloudflare Dashboard](https://dash.cloudflare.com/) > Pages
+3. Connect your repository
+4. Set build command: `npm run build:cloudflare`
+5. Set build output directory: `.vercel/output/static`
+6. Add environment variables in Cloudflare Pages dashboard
+7. Deploy
+
+See `DEPLOY_CLOUDFLARE.md` for detailed Cloudflare Pages deployment instructions.
+
+### Vercel
 1. Push your code to GitHub
 2. Import your repository in Vercel
 3. Add environment variables in Vercel dashboard

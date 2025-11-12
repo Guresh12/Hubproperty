@@ -1,0 +1,10 @@
+name = "elite-properties-real-estate"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = ".vercel/output/static"
+
+[env.production]
+name = "elite-properties-real-estate"
+
+[env.preview]
+name = "elite-properties-real-estate-preview"
+
